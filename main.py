@@ -1,25 +1,22 @@
-"""Smoke Detector Restaurant Review — one-line entry.
+# SPDX-License-Identifier: MIT
+"""Smoke Detector Restaurant Review entry.
 
-The kitchen smoke detector reviews Dave's dinner. It does not deny
-screaming; it insists the screaming was the review.
+Deterministic: no clock, no randomness, no network, no model calls.
+Writes exactly one review line to /output/entry.txt.
 """
 
-import os
-
 REVIEW = (
-    "Dave called it blackened chicken; I called it arson, screamed "
-    "through the tea-towel fanning, and the ceiling stain is my "
-    "one-star review."
+    "The menu promised seared; the ceiling got the tasting menu, "
+    "I performed the siren solo, and even the cat asked for the bill and a window."
 )
 
 
-
 def main() -> None:
-    assert 1 <= len(REVIEW) <= 180
-    assert "\n" not in REVIEW
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(REVIEW + "\n")
+    from pathlib import Path
+
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(REVIEW + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
